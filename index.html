@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusMind — AI Chat Assistant</title>
+  <meta name="description" content="NexusMind is an intelligent AI chat assistant with memory, streaming responses, and multi-step workflow capabilities powered by the Gemini API.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Marked.js for Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Highlight.js for code syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">✦</div>
+      <h1>NexusMind</h1>
+    </div>
+
+    <button class="btn-new-chat" id="btn-new-chat">
+      <span>＋</span> New Chat
+    </button>
+
+    <div class="conversations-list" id="conversations-list">
+      <!-- Conversations rendered by JS -->
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="workflow-toggle" id="workflow-toggle">
+        <div class="toggle-switch"></div>
+        <span>Workflow Mode</span>
+      </div>
+      <button class="btn-settings" id="btn-settings">
+        <span>⚙</span> Settings
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== Main Chat Area ===== -->
+  <main class="main-area">
+
+    <!-- API Key Banner -->
+    <div class="api-key-banner" id="api-key-banner">
+      <span>⚠️</span>
+      <span>No API key set. Add your Gemini API key to start chatting.</span>
+      <button id="api-key-banner-btn">Set API Key</button>
+    </div>
+
+    <!-- Header -->
+    <header class="chat-header">
+      <div class="chat-header-left">
+        <button class="btn-mobile-menu" id="btn-mobile-menu">☰</button>
+        <h2 class="chat-title" id="chat-title">New Chat</h2>
+        <span class="chat-model-badge">Gemini 2.0 Flash</span>
+      </div>
+      <div class="chat-header-actions">
+        <button class="btn-icon" id="btn-clear" title="Clear conversation">🗑</button>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div class="messages-container" id="messages-container">
+      <!-- Messages rendered by JS -->
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="workflow-badge" id="workflow-badge">
+        <span class="pulse-dot"></span>
+        Workflow Mode Active
+      </div>
+      <div class="input-wrapper">
+        <textarea id="message-input" rows="1" placeholder="Message NexusMind…" autocomplete="off"></textarea>
+        <button class="btn-send" id="btn-send" title="Send message">➤</button>
+      </div>
+      <div class="input-hint">Press Enter to send · Shift + Enter for new line</div>
+    </div>
+  </main>
+
+  <!-- ===== Workflow Panel ===== -->
+  <aside class="workflow-panel" id="workflow-panel">
+    <div class="workflow-header">
+      <h3>🔄 Workflow</h3>
+      <button class="btn-icon" onclick="document.getElementById('workflow-panel').classList.remove('visible')">✕</button>
+    </div>
+    <div class="workflow-progress">
+      <div class="progress-text" id="workflow-progress-text">Ready</div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="workflow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="workflow-steps" id="workflow-steps">
+      <!-- Steps rendered by JS -->
+    </div>
+  </aside>
+
+</div>
+
+<!-- ===== Settings Modal ===== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2>⚙ Settings</h2>
+    <p>Configure your NexusMind experience.</p>
+
+    <div class="modal-field">
+      <label for="modal-api-key">Gemini API Key</label>
+      <input type="password" id="modal-api-key" placeholder="Enter your Gemini API key…">
+    </div>
+
+    <div class="modal-field">
+      <label for="modal-model">Model</label>
+      <select id="modal-model">
+        <option value="gemini-2.0-flash">Gemini 2.0 Flash (Fast)</option>
+        <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash Lite (Fastest)</option>
+        <option value="gemini-2.5-flash">Gemini 2.5 Flash (Thinking)</option>
+        <option value="gemini-2.5-pro">Gemini 2.5 Pro (Most Capable)</option>
+      </select>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-modal secondary" id="modal-cancel">Cancel</button>
+      <button class="btn-modal primary" id="modal-save">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== Scripts ===== -->
+<script src="js/memory.js"></script>
+<script src="js/api.js"></script>
+<script src="js/workflow.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
